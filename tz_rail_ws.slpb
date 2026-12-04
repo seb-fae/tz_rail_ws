@@ -1,0 +1,13 @@
+---
+parameters: []
+constants:
+- name: "workspace_name"
+  value: "tz_rail_ws"
+- path: "tz_rail_s/tz_rail_s.slpb"
+- path: "tz_rail_ns/tz_rail_ns.slpb"
+steps:
+- task: "convert"
+  output: "artifact/{{workspace_name}}-combined.s37"
+  input:
+  - "{{trustzone_secure_binary}}"
+  - "{{trustzone_nonsecure_binary}}"

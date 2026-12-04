@@ -1,0 +1,8 @@
+#CRC Codes for initially generated config files -- do not modify!
+app_properties_config.h=-1164457435
+btl_interface_cfg.h=1211535926
+btl_interface_cfg_s2c3.h=545335088
+sl_core_config.h=-1854422791
+sl_fault_injection_hardening_cfg.h=797160938
+sl_memory_manager_config.h=-346698454
+sl_memory_manager_region_config.h=-1574997603

@@ -1,0 +1,18 @@
+---
+workspace_name: "tz_rail_ws"
+label: "Platform Security - SoC TrustZone PSA Crypto ECDH"
+quality: "production"
+package: "platform"
+description: "Demonstrates how to build a TrustZone-split PSA Crypto ECDH key-agreement\
+  \ application, in a platform security TrustZone SoC workspace combining the Secure\
+  \ and Non-secure halves into one image.\n"
+project:
+- id: "trustzone_secure_application"
+  path: "tz_rail_s/tz_rail_s.slcp"
+  output: "tz_rail_s"
+- id: "trustzone_nonsecure_application"
+  path: "tz_rail_ns/tz_rail_ns.slcp"
+  output: "tz_rail_ns"
+post_build:
+  profile: "tz_application"
+  path: "tz_rail_ws.slpb"

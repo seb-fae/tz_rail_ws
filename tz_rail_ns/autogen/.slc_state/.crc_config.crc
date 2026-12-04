@@ -1,0 +1,16 @@
+#CRC Codes for initially generated config files -- do not modify!
+export/psa_crypto_config.h=130309854
+export/sl_mbedtls_device_config.h=-287029762
+export/sl_mbedtls_trustzone_config.h=-986216763
+nvm3_default_config.h=2103899018
+sl_board_control_config.h=-76009768
+sl_clock_manager_oscillator_config.h=2129775700
+sl_clock_manager_tree_config.h=1932622724
+sl_core_config.h=-1854422791
+sl_debug_swo_config.h=-178041412
+sl_device_init_dcdc_config.h=1814449317
+sl_device_init_emu_config.h=-94662422
+sl_iostream_eusart_vcom_config.h=835789261
+sl_memory_manager_config.h=-346698454
+sl_memory_manager_region_config.h=-793745704
+sl_mx25_flash_shutdown_eusart_config.h=-1933800066
