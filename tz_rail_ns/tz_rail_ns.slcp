@@ -88,6 +88,9 @@ component:
   id: psa_its
 - package: simplicity_sdk
   vendor: silabs
+  id: rail_lib_singleprotocol
+- package: simplicity_sdk
+  vendor: silabs
   id: sl_main
 - package: simplicity_sdk
   vendor: silabs
@@ -216,6 +219,9 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: emlib_msc
+- package: simplicity_sdk
+  vendor: silabs
+  id: emlib_prs
 - package: simplicity_sdk
   vendor: silabs
   id: emlib_syscfg
@@ -427,6 +433,18 @@ autoselected_components:
   id: psa_its_source
 - package: simplicity_sdk
   vendor: silabs
+  id: rail_lib
+- package: simplicity_sdk
+  vendor: silabs
+  id: rail_lib_singleprotocol_alpha_chips
+- package: simplicity_sdk
+  vendor: silabs
+  id: rail_lib_singleprotocol_internal_chips_dummy
+- package: simplicity_sdk
+  vendor: silabs
+  id: rail_util_features
+- package: simplicity_sdk
+  vendor: silabs
   id: sl_assert
 - package: simplicity_sdk
   vendor: silabs
@@ -443,6 +461,9 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: sl_main_process_action
+- package: simplicity_sdk
+  vendor: silabs
+  id: sl_rail_util_built_in_phys
 - package: simplicity_sdk
   vendor: silabs
   id: sl_string

@@ -1,0 +1,43 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/CMakeFiles/tz_rail_ns-base"
+		},
+		{
+			"file" : "/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/CMakeFiles/tz_rail_ns-(CONFIG).rule"
+		},
+		{
+			"file" : "/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/CMakeFiles/(CONFIG)/tz_rail_ns-complete.rule"
+		},
+		{
+			"file" : "/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-build.rule"
+		},
+		{
+			"file" : "/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-configure.rule"
+		},
+		{
+			"file" : "/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-download.rule"
+		},
+		{
+			"file" : "/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-install.rule"
+		},
+		{
+			"file" : "/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-mkdir.rule"
+		},
+		{
+			"file" : "/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-patch.rule"
+		},
+		{
+			"file" : "/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"tz_rail_ns"
+		],
+		"name" : "tz_rail_ns"
+	}
+}

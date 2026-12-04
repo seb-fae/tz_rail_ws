@@ -1,0 +1,56 @@
+{
+  "generatedFiles" : [ "rail_config.c", "rail_config.h", "radioconf_generation_log.json" ],
+  "apackName" : "apack_radioConfig",
+  "equality" : {
+    "sdkId" : "com.silabs.sdk.stack.simplicity_sdk:2026.6.2",
+    "generatorIds" : [ "visual-studio-code" ],
+    "fileStates" : {
+      "config/rail/profile_wisun_fan_1_1.restriction" : {
+        "hash" : -799318069,
+        "exists" : true
+      },
+      "config/rail/profile_sidewalk.restriction" : {
+        "hash" : 1774022324,
+        "exists" : true
+      },
+      "config/rail/profile_wisun_fan_1_0.restriction" : {
+        "hash" : 2117324378,
+        "exists" : true
+      },
+      "config/rail/profile_ieee802154_bpsk.restriction" : {
+        "hash" : 747416484,
+        "exists" : true
+      },
+      "config/rail/profile_long_range.restriction" : {
+        "hash" : 342997300,
+        "exists" : true
+      },
+      "config/rail/profile_wisun_han.restriction" : {
+        "hash" : 1685285330,
+        "exists" : true
+      },
+      "config/rail/profile_base.restriction" : {
+        "hash" : 809723180,
+        "exists" : true
+      },
+      "config/rail/radio_settings.radioconf" : {
+        "hash" : 905085449,
+        "exists" : true
+      },
+      "config/rail/profile_connect.restriction" : {
+        "hash" : 493020707,
+        "exists" : true
+      }
+    },
+    "acTrackedFile" : {
+      "apack.info" : {
+        "hash" : -1281438438,
+        "exists" : true
+      }
+    },
+    "generateArgs" : {
+      "partOpn" : "efr32zg23a010f512gm48",
+      "boards" : "brd4204brevA00,brd4002brevA01"
+    }
+  }
+}

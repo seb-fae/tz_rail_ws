@@ -1,0 +1,13 @@
+# Target labels
+ tz_rail_ns
+# Source files and their labels
+/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/CMakeFiles/tz_rail_ns-base
+/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/CMakeFiles/tz_rail_ns-(CONFIG).rule
+/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/CMakeFiles/(CONFIG)/tz_rail_ns-complete.rule
+/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-build.rule
+/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-configure.rule
+/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-download.rule
+/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-install.rule
+/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-mkdir.rule
+/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-patch.rule
+/Users/secerdan/SimplicityStudio/v6_workspace/tz_rail_ws/cmake_gcc/build/tz_rail_ns-prefix/src/tz_rail_ns-stamp/(CONFIG)/tz_rail_ns-update.rule

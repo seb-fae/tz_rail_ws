@@ -13,7 +13,7 @@ DocumentNamespace: https://silabs.com
 
 ## Creation Information
 Creator: Organization: Silicon Laboratories, Inc.
-Created: 2026-12-04T09:56:15Z
+Created: 2026-12-04T10:13:44Z
 ## Relationships
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-silabs.simplicity_sdk-2026.6.2
 
@@ -155,6 +155,13 @@ Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.sim
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-tz_util
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-udelay
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-udelay_cortexm
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_lib_singleprotocol
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-emlib_prs
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_lib
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_rail_util_built_in_phys
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_util_features
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_lib_singleprotocol_internal_chips_dummy
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2 CONTAINS SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_lib_singleprotocol_alpha_chips
 
 ## Package Information
 PackageName: EFR32ZG23A010F512GM48
@@ -1600,3 +1607,80 @@ PackageSupplier: Organization: Silicon Laboratories, Inc.
 PackageLicenseConcluded: Zlib
 ## Relationships
 Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-udelay_cortexm CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: RAIL Library, Single Protocol
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_lib_singleprotocol
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: MSLA
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_lib_singleprotocol CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: PRS
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-emlib_prs
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: Zlib
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-emlib_prs CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: RAIL Library, Core
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_lib
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: MSLA
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_lib CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: RAIL Utility, Built-in PHYs Across HFXO Frequencies (RAIL 3)
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_rail_util_built_in_phys
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: Zlib
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-sl_rail_util_built_in_phys CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: RAIL Library Features, Core
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_util_features
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: MSLA
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_util_features CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: RAIL Library, Single Protocol Internal Chips Dummy
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_lib_singleprotocol_internal_chips_dummy
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: MSLA
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_lib_singleprotocol_internal_chips_dummy CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
+
+## Package Information
+PackageName: RAIL Library, Single Protocol for Alpha Chips
+SPDXID: SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_lib_singleprotocol_alpha_chips
+PackageVersion: 2026.6.2
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Silicon Laboratories, Inc.
+PackageLicenseConcluded: MSLA
+## Relationships
+Relationship: SPDXRef-silabs.simplicity_sdk-2026.6.2-rail_lib_singleprotocol_alpha_chips CONTAINED_BY SPDXRef-silabs.simplicity_sdk-2026.6.2
