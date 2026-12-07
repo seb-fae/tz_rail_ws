@@ -29,12 +29,12 @@
 
  MEMORY
  {
-   FLASH      (rx)  : ORIGIN = 0x8000000, LENGTH = 0x2c000
+   FLASH      (rx)  : ORIGIN = 0x8006000, LENGTH = 0x26000
    RAM        (rwx) : ORIGIN = 0x20000004, LENGTH = 0x2ffc
    BOOTLOADER_RESET_REGION (rwx) : ORIGIN = 0x20000000, LENGTH = 0x4
    /* Dummy region is used for the dummy segment, which in turn never gets data
     * loaded, but is only used to calculate the size of objects placed in it. */
-   DUMMY      (!ax) : ORIGIN = 0xfffd4000, LENGTH = 0x2c000
+   DUMMY      (!ax) : ORIGIN = 0xfffda000, LENGTH = 0x26000
  }
 
 /*******************************************************************************
@@ -314,7 +314,7 @@ heap_size = heap_limit - __HeapBase;
   } > RAM :ram_post_data
 
   __ram_end__ = 0x20000004 + 0x2ffc;
-  __main_flash_end__ = 0x8000000 + 0x2c000;
+  __main_flash_end__ = 0x8006000 + 0x26000;
 
    /* This is where we handle flash storage blocks. We use dummy sections for finding the configured
    * block sizes and then "place" them at the end of flash when the size is known. */
@@ -339,7 +339,7 @@ heap_size = heap_limit - __HeapBase;
   HIDDEN(memory_ram_end = 0x20000000 + 0x3000);
   HIDDEN(physical_ram_end = 0x20000000 + 0x10000);
   ASSERT( memory_ram_end <= physical_ram_end, "The template contribution to memory_ram_size exceeds the real device RAM size. Check your SLCC or SLCP file to review the RAM size defined by memory_ram_size.")
-  HIDDEN(memory_flash_end = 0x8000000 + 0x2c000);
+  HIDDEN(memory_flash_end = 0x8006000 + 0x26000);
   HIDDEN(physical_flash_end = 0x8000000 + 0x80000);
   ASSERT( memory_flash_end <= physical_flash_end, "The template contribution to memory_flash_size exceeds the available flash size. Check your SLCC or SLCP file to review the flash size defined by memory_flash_size.")
 

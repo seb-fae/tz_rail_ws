@@ -43,10 +43,21 @@ toolchain_settings:
 component:
 - package: simplicity_sdk
   vendor: silabs
-  id: EFR32ZG23A010F512GM48
+  id: EFR32ZG23B010F512IM48
 - package: simplicity_sdk
   vendor: silabs
-  id: brd4204b
+  id: app_log
+- package: simplicity_sdk
+  vendor: silabs
+  id: brd4002b
+- package: simplicity_sdk
+  vendor: silabs
+  id: brd4204d
+- package: simplicity_sdk
+  instance:
+  - example
+  vendor: silabs
+  id: cli
 - package: simplicity_sdk
   vendor: silabs
   id: clock_manager
@@ -90,8 +101,42 @@ component:
   vendor: silabs
   id: rail_lib_singleprotocol
 - package: simplicity_sdk
+  instance:
+  - btn0
+  vendor: silabs
+  id: simple_button
+- package: simplicity_sdk
+  instance:
+  - led0
+  - led1
+  vendor: silabs
+  id: simple_led
+- package: simplicity_sdk
   vendor: silabs
   id: sl_main
+- package: simplicity_sdk
+  vendor: silabs
+  id: sl_rail_sdk_channel_selector
+- package: simplicity_sdk
+  vendor: silabs
+  id: sl_rail_sdk_packet_assistant
+- package: simplicity_sdk
+  vendor: silabs
+  id: sl_rail_sdk_simple_assistance
+- package: simplicity_sdk
+  vendor: silabs
+  id: sl_rail_util_compatible_pa
+- package: simplicity_sdk
+  instance:
+  - inst0
+  vendor: silabs
+  id: sl_rail_util_init
+- package: simplicity_sdk
+  vendor: silabs
+  id: sl_rail_util_pa
+- package: simplicity_sdk
+  vendor: silabs
+  id: sl_rail_util_pti
 - package: simplicity_sdk
   vendor: silabs
   id: trustzone_nonsecure
@@ -113,10 +158,13 @@ autoselected_components:
   id: board_control
 - package: simplicity_sdk
   vendor: silabs
-  id: brd4002b
+  id: brd4204d_config
 - package: simplicity_sdk
   vendor: silabs
-  id: brd4204b_config
+  id: button
+- package: simplicity_sdk
+  vendor: silabs
+  id: cli_core
 - package: simplicity_sdk
   vendor: silabs
   id: clock_manager_init_hal_s2
@@ -289,13 +337,16 @@ autoselected_components:
   id: iostream_eusart_core
 - package: simplicity_sdk
   vendor: silabs
+  id: iostream_stdlib_config
+- package: simplicity_sdk
+  vendor: silabs
   id: iostream_uart_common
 - package: simplicity_sdk
   vendor: silabs
-  id: mbedtls_adjust_config
+  id: led
 - package: simplicity_sdk
   vendor: silabs
-  id: mbedtls_aes
+  id: mbedtls_adjust_config
 - package: simplicity_sdk
   vendor: silabs
   id: mbedtls_config
@@ -307,37 +358,7 @@ autoselected_components:
   id: mbedtls_crypto_platform_api
 - package: simplicity_sdk
   vendor: silabs
-  id: mbedtls_ecc
-- package: simplicity_sdk
-  vendor: silabs
-  id: mbedtls_ecc_secp384r1
-- package: simplicity_sdk
-  vendor: silabs
-  id: mbedtls_ecc_secp521r1
-- package: simplicity_sdk
-  vendor: silabs
-  id: mbedtls_ecdh
-- package: simplicity_sdk
-  vendor: silabs
-  id: mbedtls_entropy_default
-- package: simplicity_sdk
-  vendor: silabs
-  id: mbedtls_entropy_hardware
-- package: simplicity_sdk
-  vendor: silabs
-  id: mbedtls_hash
-- package: simplicity_sdk
-  vendor: silabs
-  id: mbedtls_mpi
-- package: simplicity_sdk
-  vendor: silabs
   id: mbedtls_platform_dynamic_memory_allocation_config_default
-- package: simplicity_sdk
-  vendor: silabs
-  id: mbedtls_random
-- package: simplicity_sdk
-  vendor: silabs
-  id: mbedtls_sha256
 - package: simplicity_sdk
   vendor: silabs
   id: mbedtls_slcrypto
@@ -415,12 +436,6 @@ autoselected_components:
   id: psa_crypto_gcm
 - package: simplicity_sdk
   vendor: silabs
-  id: psa_crypto_hash
-- package: simplicity_sdk
-  vendor: silabs
-  id: psa_crypto_sha256
-- package: simplicity_sdk
-  vendor: silabs
   id: psa_crypto_trng
 - package: simplicity_sdk
   vendor: silabs
@@ -445,6 +460,30 @@ autoselected_components:
   id: rail_util_features
 - package: simplicity_sdk
   vendor: silabs
+  id: restrictions_profile_ieee802154_bpsk
+- package: simplicity_sdk
+  vendor: silabs
+  id: restrictions_profile_sun
+- package: simplicity_sdk
+  vendor: silabs
+  id: restrictions_profile_wisun_fan_1_0
+- package: simplicity_sdk
+  vendor: silabs
+  id: restrictions_profile_wisun_fan_1_1
+- package: simplicity_sdk
+  vendor: silabs
+  id: restrictions_profile_wisun_han
+- package: simplicity_sdk
+  vendor: silabs
+  id: restrictions_profile_wisun_ofdm
+- package: simplicity_sdk
+  vendor: silabs
+  id: simple_button_core
+- package: simplicity_sdk
+  vendor: silabs
+  id: simple_led_core
+- package: simplicity_sdk
+  vendor: silabs
   id: sl_assert
 - package: simplicity_sdk
   vendor: silabs
@@ -463,7 +502,22 @@ autoselected_components:
   id: sl_main_process_action
 - package: simplicity_sdk
   vendor: silabs
+  id: sl_rail_sdk_packet_asm
+- package: simplicity_sdk
+  vendor: silabs
   id: sl_rail_util_built_in_phys
+- package: simplicity_sdk
+  vendor: silabs
+  id: sl_rail_util_callbacks
+- package: simplicity_sdk
+  vendor: silabs
+  id: sl_rail_util_init_core
+- package: simplicity_sdk
+  vendor: silabs
+  id: sl_rail_util_pa_tables
+- package: simplicity_sdk
+  vendor: silabs
+  id: sl_rail_util_protocol
 - package: simplicity_sdk
   vendor: silabs
   id: sl_string
@@ -538,9 +592,6 @@ autoselected_components:
   id: tz_sl_interface_crypto_cipher_funcs
 - package: simplicity_sdk
   vendor: silabs
-  id: tz_sl_interface_crypto_hash_funcs
-- package: simplicity_sdk
-  vendor: silabs
   id: tz_sl_interface_crypto_key_derivation_funcs
 - package: simplicity_sdk
   vendor: silabs
@@ -564,18 +615,18 @@ define:
 - name: DEBUG_EFM
 - name: PSA_CRYPTO_PRINT
 template_contribution:
-- name: memory_flash_start
-  priority: 0
-  value: 134397952
-- name: memory_flash_size
-  priority: 0
-  value: 344064
 - name: memory_ram_start
   priority: 0
   value: 536883200
 - name: memory_ram_size
   priority: 0
   value: 20480
+- name: memory_flash_start
+  priority: 0
+  value: 134397952
+- name: memory_flash_size
+  priority: 0
+  value: 344064
 import:
 - id: trustzone_secure_application
 requires:

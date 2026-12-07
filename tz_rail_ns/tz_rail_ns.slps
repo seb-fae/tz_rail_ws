@@ -3,16 +3,16 @@
   <descriptors name="tz_rail_ns">
     <properties key="projectCommon.sdkId" value="com.silabs.sdk.stack.simplicity_sdk:2026.6.2._-16101950122374425998"/>
     <properties key="universalConfig.relativeWorkspacePath" value="../../tz_rail_ws.slcw"/>
-    <properties key="universalConfig.generationDirectory" value="../../../../../../../../../../../../../SimplicityStudio/v6_workspace/tz_rail_ws/tz_rail_ns"/>
+    <properties key="universalConfig.generationDirectory" value=""/>
     <properties key="universalConfig.toolchainCompatibility" value="iar llvm gcc"/>
     <properties key="projectCommon.overwriteCopiedSources" value="false"/>
-    <properties key="projectCommon.boardIds" value="brd4204b:0.0.0.A00 brd4002b:0.0.0.A01"/>
+    <properties key="projectCommon.boardIds" value="brd4204d:0.0.0.A01 brd4002b:0.0.0.A01"/>
     <properties key="projectCommon.kitId" value=""/>
-    <properties key="projectCommon.partId" value="mcu.arm.efr32.zg23.efr32zg23a010f512gm48"/>
+    <properties key="projectCommon.partId" value="mcu.arm.efr32.zg23.efr32zg23b010f512im48"/>
     <properties key="universalConfig.projectTypeIds" value="visual-studio-code"/>
     <properties key="projectCommon.importModeId" value="COPY"/>
     <properties key="universalConfig.filteredToolchains" value="iar llvm gcc"/>
-    <properties key="universalConfig.ucProjectCacheState" value="751366204"/>
+    <properties key="universalConfig.ucProjectCacheState" value="627339107"/>
     <properties key="universalConfig.compSelProjInstanceId" value="1796378176267"/>
   </descriptors>
 </model:MDescriptors>

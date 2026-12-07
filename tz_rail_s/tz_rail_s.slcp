@@ -29,10 +29,10 @@ toolchain_settings: [
 component:
 - package: simplicity_sdk
   vendor: silabs
-  id: EFR32ZG23A010F512GM48
+  id: EFR32ZG23B010F512IM48
 - package: simplicity_sdk
   vendor: silabs
-  id: brd4204b
+  id: brd4204d
 - package: simplicity_sdk
   vendor: silabs
   id: trustzone_secure
@@ -75,7 +75,7 @@ autoselected_components:
   id: brd4002b
 - package: simplicity_sdk
   vendor: silabs
-  id: brd4204b_config
+  id: brd4204d_config
 - package: simplicity_sdk
   vendor: silabs
   id: btl_util_header
@@ -500,21 +500,21 @@ define:
 - name: TFM_CRYPTO_CONC_OPER_NUM
   value: '2'
 template_contribution:
-- name: memory_flash_start
+- name: application_type
   priority: 0
-  value: 134217728
-- name: memory_flash_size
-  priority: 0
-  value: 180224
+  value: APPLICATION_TYPE_MCU
 - name: memory_ram_start
   priority: 0
   value: 536870912
 - name: memory_ram_size
   priority: 0
   value: 12288
-- name: application_type
+- name: memory_flash_start
   priority: 0
-  value: APPLICATION_TYPE_MCU
+  value: 134242304
+- name: memory_flash_size
+  priority: 0
+  value: 155648
 import:
 - id: trustzone_nonsecure_application
 export:

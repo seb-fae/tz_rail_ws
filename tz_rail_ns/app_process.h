@@ -1,17 +1,30 @@
 /***************************************************************************//**
- * @file app_process.h
- * @brief Top level application functions.
+ * @file
+ * @brief app_process.h
  *******************************************************************************
  * # License
- * <b>Copyright 2020 Silicon Laboratories Inc. www.silabs.com</b>
+ * <b>Copyright 2018 Silicon Laboratories Inc. www.silabs.com</b>
  *******************************************************************************
  *
- * The licensor of this software is Silicon Laboratories Inc. Your use of this
- * software is governed by the terms of Silicon Labs Master Software License
- * Agreement (MSLA) available at
- * www.silabs.com/about-us/legal/master-software-license-agreement. This
- * software is distributed to you in Source Code format and is governed by the
- * sections of the MSLA applicable to Source Code.
+ * SPDX-License-Identifier: Zlib
+ *
+ * The licensor of this software is Silicon Laboratories Inc.
+ *
+ * This software is provided 'as-is', without any express or implied
+ * warranty. In no event will the authors be held liable for any damages
+ * arising from the use of this software.
+ *
+ * Permission is granted to anyone to use this software for any purpose,
+ * including commercial applications, and to alter it and redistribute it
+ * freely, subject to the following restrictions:
+ *
+ * 1. The origin of this software must not be misrepresented; you must not
+ *    claim that you wrote the original software. If you use this software
+ *    in a product, an acknowledgment in the product documentation would be
+ *    appreciated but is not required.
+ * 2. Altered source versions must be plainly marked as such, and must not be
+ *    misrepresented as being the original software.
+ * 3. This notice may not be removed or altered from any source distribution.
  *
  ******************************************************************************/
 #ifndef APP_PROCESS_H
@@ -20,51 +33,11 @@
 // -----------------------------------------------------------------------------
 //                                   Includes
 // -----------------------------------------------------------------------------
-#include "app_psa_crypto_ecdh.h"
-#include "app_psa_crypto_key.h"
-#include <string.h>
-#include "nvm3.h"
+#include <stdint.h>
 
 // -----------------------------------------------------------------------------
 //                              Macros and Typedefs
 // -----------------------------------------------------------------------------
-/// State machine states
-typedef enum {
-  PSA_CRYPTO_IDLE,
-  PSA_CRYPTO_INIT,
-  SELECT_KEY_STORAGE,
-  SELECT_KEY_CURVE,
-  SELECT_SECPR1_SIZE,
-  SELECT_MONTGOMERY_SIZE,
-  CREATE_CLIENT_KEY,
-  CREATE_SERVER_KEY,
-  EXPORT_SERVER_PUBLIC_KEY,
-  COMPUTE_CLIENT_SHARED_SECRET,
-  EXPORT_CLIENT_PUBLIC_KEY,
-  COMPUTE_SERVER_SHARED_SECRET,
-  DESTROY_CLIENT_KEY,
-  DESTROY_SERVER_KEY,
-  PSA_CRYPTO_EXIT
-} state_t;
-
-/// Option selection maximum values
-#if defined(SEMAILBOX_PRESENT) && (_SILICON_LABS_SECURITY_FEATURE == _SILICON_LABS_SECURITY_FEATURE_VAULT)
-#define KEY_STORAGE_MAX         PERSISTENT_WRAP_KEY
-#else
-#define KEY_STORAGE_MAX         PERSISTENT_PLAIN_KEY
-#endif
-#define SECPR1_SIZE_MAX         (3)
-#define KEY_CURVE_MAX           (1)
-#define MONTGOMERY_SIZE_MAX     (1)
-
-/// Default key usage is none
-#define DEFAULT_KEY_USAGE       (0)
-
-/// Persistent client key ID
-#define CLIENT_KEY_ID           PSA_KEY_ID_USER_MIN
-
-/// Persistent server key ID
-#define SERVER_KEY_ID           (PSA_KEY_ID_USER_MIN + 1)
 
 // -----------------------------------------------------------------------------
 //                                Global Variables
@@ -73,9 +46,8 @@ typedef enum {
 // -----------------------------------------------------------------------------
 //                          Public Function Declarations
 // -----------------------------------------------------------------------------
-
-/***************************************************************************//**
- * Application state machine, called infinitely.
+/*******************************************************************************
+ * Application state machine, called infinitely
  ******************************************************************************/
 void app_process_action(void);
 

@@ -82,6 +82,38 @@
 // [TIMER4]$
 
 // $[USART0]
+// USART0 CTS on PA10
+#ifndef USART0_CTS_PORT                         
+#define USART0_CTS_PORT                          SL_GPIO_PORT_A
+#endif
+#ifndef USART0_CTS_PIN                          
+#define USART0_CTS_PIN                           10
+#endif
+
+// USART0 RTS on PA00
+#ifndef USART0_RTS_PORT                         
+#define USART0_RTS_PORT                          SL_GPIO_PORT_A
+#endif
+#ifndef USART0_RTS_PIN                          
+#define USART0_RTS_PIN                           0
+#endif
+
+// USART0 RX on PA09
+#ifndef USART0_RX_PORT                          
+#define USART0_RX_PORT                           SL_GPIO_PORT_A
+#endif
+#ifndef USART0_RX_PIN                           
+#define USART0_RX_PIN                            9
+#endif
+
+// USART0 TX on PA08
+#ifndef USART0_TX_PORT                          
+#define USART0_TX_PORT                           SL_GPIO_PORT_A
+#endif
+#ifndef USART0_TX_PIN                           
+#define USART0_TX_PIN                            8
+#endif
+
 // [USART0]$
 
 // $[I2C1]
@@ -162,6 +194,22 @@
 // [EUSART0]$
 
 // $[PTI]
+// PTI DFRAME on PD05
+#ifndef PTI_DFRAME_PORT                         
+#define PTI_DFRAME_PORT                          SL_GPIO_PORT_D
+#endif
+#ifndef PTI_DFRAME_PIN                          
+#define PTI_DFRAME_PIN                           5
+#endif
+
+// PTI DOUT on PD04
+#ifndef PTI_DOUT_PORT                           
+#define PTI_DOUT_PORT                            SL_GPIO_PORT_D
+#endif
+#ifndef PTI_DOUT_PIN                            
+#define PTI_DOUT_PIN                             4
+#endif
+
 // [PTI]$
 
 // $[MODEM]

@@ -8,9 +8,20 @@ project(
 	LANGUAGES C CXX ASM
 )
 
+# Exclude these application sources from the SLC object library.
+set_source_files_properties(
+    "../app_psa_crypto_ecdh.c"
+    "../app_psa_crypto_key.c"
+    PROPERTIES HEADER_FILE_ONLY TRUE
+)
+
 # Include the definition of the slc_tz_rail_ns target,
 # which contains the content of the SLC project
 include(tz_rail_ns.cmake)
+
+target_sources(slc PRIVATE
+    "../app_cli.c"
+)
 
 add_executable(tz_rail_ns
     # Add additional sources here

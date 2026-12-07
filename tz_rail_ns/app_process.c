@@ -1,506 +1,300 @@
 /***************************************************************************//**
- * @file app_process.c
- * @brief Top level application functions.
+ * @file
+ * @brief app_tick.c
  *******************************************************************************
  * # License
- * <b>Copyright 2020 Silicon Laboratories Inc. www.silabs.com</b>
+ * <b>Copyright 2018 Silicon Laboratories Inc. www.silabs.com</b>
  *******************************************************************************
  *
- * The licensor of this software is Silicon Laboratories Inc. Your use of this
- * software is governed by the terms of Silicon Labs Master Software License
- * Agreement (MSLA) available at
- * www.silabs.com/about-us/legal/master-software-license-agreement. This
- * software is distributed to you in Source Code format and is governed by the
- * sections of the MSLA applicable to Source Code.
+ * SPDX-License-Identifier: Zlib
+ *
+ * The licensor of this software is Silicon Laboratories Inc.
+ *
+ * This software is provided 'as-is', without any express or implied
+ * warranty. In no event will the authors be held liable for any damages
+ * arising from the use of this software.
+ *
+ * Permission is granted to anyone to use this software for any purpose,
+ * including commercial applications, and to alter it and redistribute it
+ * freely, subject to the following restrictions:
+ *
+ * 1. The origin of this software must not be misrepresented; you must not
+ *    claim that you wrote the original software. If you use this software
+ *    in a product, an acknowledgment in the product documentation would be
+ *    appreciated but is not required.
+ * 2. Altered source versions must be plainly marked as such, and must not be
+ *    misrepresented as being the original software.
+ * 3. This notice may not be removed or altered from any source distribution.
  *
  ******************************************************************************/
 
 // -----------------------------------------------------------------------------
 //                                   Includes
 // -----------------------------------------------------------------------------
+#include <stdint.h>
+#include <inttypes.h>
+#include "sl_component_catalog.h"
+#include "sl_rail_sdk_simple_assistance.h"
+#include "sl_rail.h"
 #include "app_process.h"
+#include "sl_rail_util_init.h"
+#include "sl_simple_button_instances.h"
+#include "sl_rail_sdk_packet_assistant.h"
+#include "sl_rail_sdk_fifo_size_config.h"
+#include "sl_rail_sdk_channel_selector.h"
+#include "sl_code_classification.h"
+
+#if defined(SL_CATALOG_KERNEL_PRESENT)
+#include "app_task_init.h"
+#endif
+
+#include "cmsis_compiler.h"
+
+#if defined(SL_CATALOG_RAIL_SIMPLE_CPC_PRESENT)
+#include "sl_rail_sdk_simple_cpc.h"
+#endif
 
 // -----------------------------------------------------------------------------
 //                              Macros and Typedefs
 // -----------------------------------------------------------------------------
+/// Transmit data length
+#define TX_PAYLOAD_LENGTH (16U)
+
+/// RX buffer length
+#define RX_BUFFER_LENGTH (16U)
+
+/// State machine of simple_trx
+typedef enum {
+  S_PACKET_RECEIVED = 1,
+  S_PACKET_SENT = 2,
+  S_RX_PACKET_ERROR = 3,
+  S_TX_PACKET_ERROR = 4,
+  S_CALIBRATION_ERROR = 5,
+  S_IDLE = 6
+} state_t;
+
+
+
 
 // -----------------------------------------------------------------------------
 //                          Static Function Declarations
 // -----------------------------------------------------------------------------
 
-/***************************************************************************//**
- * Retrieve input character from VCOM port.
- ******************************************************************************/
-static void app_iostream_usart_process_action(void);
-
-/***************************************************************************//**
- * Print key storage.
- ******************************************************************************/
-static void print_key_storage(void);
-
-/***************************************************************************//**
- * Print asymmetric key size option.
- ******************************************************************************/
-static void print_key_size_option(void);
-
 // -----------------------------------------------------------------------------
 //                                Global Variables
 // -----------------------------------------------------------------------------
+/// Flag, indicating transmit request (button was pressed / CLI transmit request has occurred)
+volatile bool tx_requested = false;
+/// Flag, indicating received packet is forwarded on CLI or not
+volatile bool rx_requested = true;
 
 // -----------------------------------------------------------------------------
 //                                Static Variables
 // -----------------------------------------------------------------------------
-/// Space press status
-static bool space_press;
+/// The variable shows the actual state of the state machine
+static volatile state_t state = S_IDLE;
 
-/// Enter press status
-static bool enter_press;
+/// Contains the last RAIL Rx/Tx error events
+static volatile uint64_t radio_events = 0;
 
-/// State machine state variable
-static state_t app_state = PSA_CRYPTO_INIT;
+/// Contains the status of RAIL Calibration
+static volatile sl_rail_status_t calibration_status = 0;
 
-/// String for example
-static uint8_t example_string[] = "PSA Crypto ECDH Example";
-
-/// Asymmetric key storage selection
-static uint8_t asymmetric_key_storage_select;
-
-static const char *asymmetric_key_storage_string[] = {
-  "VOLATILE PLAIN",
-  "PERSISTENT PLAIN",
-  "VOLATILE WRAPPED",
-  "PERSISTENT WRAPPED"
+/// Transmit packet
+static uint8_t out_packet[TX_PAYLOAD_LENGTH] = {
+  0x0F, 0x16, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66,
+  0x77, 0x88, 0x99, 0xAA, 0xBB, 0xCC, 0xDD, 0xEE,
 };
 
-/// Asymmetric key ECC curve selection
-static uint8_t asymmetric_key_curve_select;
+/// RX buffer
+static uint8_t rx_buffer[RX_BUFFER_LENGTH];
 
-static const char *asymmetric_key_curve_string[] = {
-  "SECPxxxR1",
-  "MONTGOMERY"
-};
-
-static const psa_ecc_family_t asymmetric_key_curve[] = {
-  PSA_ECC_FAMILY_SECP_R1,
-  PSA_ECC_FAMILY_MONTGOMERY
-};
-
-/// ECC SECPR1 key size selection
-static uint8_t secpr1_key_size_select;
-
-static const char *secpr1_key_size_string[] = {
-  "SECP192R1",
-  "SECP256R1",
-  "SECP384R1",
-  "SECP521R1",
-};
-
-static const size_t secpr1_key_size[] = {
-  192,
-  256,
-  384,
-  521
-};
-
-/// ECC Montgomery key size selection
-static uint8_t montgomery_key_size_select;
-
-static const char *montgomery_key_size_string[] = {
-  "CURVE25519 (X25519)",
-  "CURVE448 (X448)"
-};
-
-static const size_t montgomery_key_size[] = {
-  255,
-  448
-};
-
-/// Selected key size
-static size_t selected_key_size;
-
-/// Selected key string
-static const char *selected_key_string;
-
-/// Client key identifier
-static psa_key_id_t client_key_id;
-
-/// Server key identifier
-static psa_key_id_t server_key_id;
-
-/// Shared secret copy
-static uint8_t shared_secret_copy[SHARED_SECRET_SIZE];
+/// Flags to update state machine from interrupt
+static volatile bool packet_received = false;
+static volatile bool packet_sent = false;
+static volatile bool rx_error = false;
+static volatile bool tx_error = false;
+static volatile bool cal_error = false;
 
 // -----------------------------------------------------------------------------
 //                          Public Function Definitions
 // -----------------------------------------------------------------------------
-
-/***************************************************************************//**
- * Application state machine, called infinitely.
- ******************************************************************************/
+/******************************************************************************
+ * Application state machine, called infinitely
+ *****************************************************************************/
 void app_process_action(void)
 {
-  // Retrieve input character from VCOM port
-  app_iostream_usart_process_action();
+  // Get RAIL handle, used later by the application
+  sl_rail_handle_t rail_handle = sl_rail_util_get_handle(SL_RAIL_UTIL_HANDLE_INST0);
+  // RAIL Rx packet handles
+  sl_rail_rx_packet_handle_t rx_packet_handle;
+  sl_rail_rx_packet_info_t packet_info;
+  // Status indicator of the RAIL API calls
+  sl_rail_status_t rail_status = SL_RAIL_STATUS_NO_ERROR;
+  #if defined(SL_CATALOG_APP_LOG_PRESENT)
+  sl_rail_status_t calibration_status_buff = SL_RAIL_STATUS_NO_ERROR;
+  #endif
+  #if defined(SL_CATALOG_RAIL_SIMPLE_CPC_PRESENT)
+  uint8_t success_sent = 0x01;
+  #endif
 
-  switch (app_state) {
-    case PSA_CRYPTO_INIT:
-      printf("\n%s - Core running at %" PRIu32 " kHz.\n", example_string,
-             CMU_ClockFreqGet(cmuClock_CORE) / 1000);
-      printf("  . PSA Crypto initialization... ");
-      if (init_psa_crypto() == PSA_SUCCESS) {
-        print_key_storage();
-      } else {
-        app_state = PSA_CRYPTO_IDLE;
-      }
-      break;
+  if (packet_received) {
+    packet_received = false;
+    state = S_PACKET_RECEIVED;
+  } else if (packet_sent) {
+    packet_sent = false;
+    state = S_PACKET_SENT;
+  } else if (rx_error) {
+    rx_error = false;
+    state = S_RX_PACKET_ERROR;
+  } else if (tx_error) {
+    tx_error = false;
+    state = S_TX_PACKET_ERROR;
+  } else if (cal_error) {
+    cal_error = false;
+    state = S_CALIBRATION_ERROR;
+  }
 
-    case SELECT_KEY_STORAGE:
-      if (space_press) {
-        space_press = false;
-        asymmetric_key_storage_select++;
-        if (asymmetric_key_storage_select > KEY_STORAGE_MAX) {
-          asymmetric_key_storage_select = VOLATILE_PLAIN_KEY;
+  switch (state) {
+    case S_PACKET_RECEIVED:
+      // Packet received:
+      //  - Check whether sl_rail_hold_rx_packet() was successful, i.e. packet handle is valid
+      //  - Copy it to the application FIFO
+      //  - Free up the radio FIFO
+      //  - Return to app IDLE state (RAIL will automatically switch back to Rx radio state)
+      rx_packet_handle = sl_rail_get_rx_packet_info(rail_handle, SL_RAIL_RX_PACKET_HANDLE_OLDEST_COMPLETE, &packet_info);
+      while (rx_packet_handle != SL_RAIL_RX_PACKET_HANDLE_INVALID) {
+        uint8_t *start_of_packet = 0;
+        uint16_t packet_size = unpack_packet(rail_handle, rx_buffer, &packet_info, &start_of_packet);
+        rail_status = sl_rail_release_rx_packet(rail_handle, rx_packet_handle);
+        if (rail_status != SL_RAIL_STATUS_NO_ERROR) {
+          app_log_warning("sl_rail_release_rx_packet() result: 0x%08" PRIX32 "\n", rail_status);
         }
-        printf("  + Current asymmetric key is a %s key.\n",
-               asymmetric_key_storage_string[asymmetric_key_storage_select]);
-      }
-      if (enter_press) {
-        enter_press = false;
-#if defined(SEMAILBOX_PRESENT) && (_SILICON_LABS_SECURITY_FEATURE == _SILICON_LABS_SECURITY_FEATURE_VAULT)
-        printf("\n  . Current ECC curve is %s.\n",
-               asymmetric_key_curve_string[asymmetric_key_curve_select]);
-        printf("  + Press SPACE to select ECC curve (%s or %s), press ENTER to "
-               "next option.\n",
-               asymmetric_key_curve_string[0],
-               asymmetric_key_curve_string[1]);
-#else
-        // No software fallback on X448
-        if (asymmetric_key_curve_select == 0) {
-          printf("\n  . Current ECC curve is %s.\n",
-                 asymmetric_key_curve_string[asymmetric_key_curve_select]);
-        } else {
-          printf("\n  . Current ECC curve is %s.\n",
-                 montgomery_key_size_string[0]);
-        }
-        printf("  + Press SPACE to select ECC curve (%s or %s), press ENTER to "
-               "next option or run if %s is selected.\n",
-               asymmetric_key_curve_string[0],
-               montgomery_key_size_string[0], montgomery_key_size_string[0]);
+        if (rx_requested) {
+          printf_rx_packet(start_of_packet, packet_size);
+#if defined(SL_CATALOG_RAIL_SIMPLE_CPC_PRESENT)
+          sl_rail_sdk_simple_cpc_transmit(packet_size, start_of_packet);
 #endif
-        app_state = SELECT_KEY_CURVE;
+        }
+        toggle_receive_led();
+        rx_packet_handle = sl_rail_get_rx_packet_info(rail_handle, SL_RAIL_RX_PACKET_HANDLE_OLDEST_COMPLETE, &packet_info);
       }
+      state = S_IDLE;
       break;
-
-    case SELECT_KEY_CURVE:
-      if (space_press) {
-        space_press = false;
-        asymmetric_key_curve_select++;
-        if (asymmetric_key_curve_select > KEY_CURVE_MAX) {
-          asymmetric_key_curve_select = 0;
-        }
-#if defined(SEMAILBOX_PRESENT) && (_SILICON_LABS_SECURITY_FEATURE == _SILICON_LABS_SECURITY_FEATURE_VAULT)
-        printf("  + Current ECC curve is %s.\n",
-               asymmetric_key_curve_string[asymmetric_key_curve_select]);
-#else
-        // No software fallback on X448
-        if (asymmetric_key_curve_select == 0) {
-          printf("  + Current ECC curve is %s.\n",
-                 asymmetric_key_curve_string[asymmetric_key_curve_select]);
-        } else {
-          printf("  + Current ECC curve is %s.\n",
-                 montgomery_key_size_string[0]);
-        }
+    case S_PACKET_SENT:
+      app_log_info("Packet has been sent\n");
+#if defined(SL_CATALOG_RAIL_SIMPLE_CPC_PRESENT)
+      sl_rail_sdk_simple_cpc_transmit(1, &success_sent);
 #endif
-      }
-      if (enter_press) {
-        enter_press = false;
-        print_key_size_option();
-      }
-      break;
 
-    case SELECT_SECPR1_SIZE:
-      if (space_press) {
-        space_press = false;
-        secpr1_key_size_select++;
-        if (secpr1_key_size_select > SECPR1_SIZE_MAX) {
-          secpr1_key_size_select = 0;
+      toggle_send_led();
+      state = S_IDLE;
+      break;
+    case S_RX_PACKET_ERROR:
+      // Handle Rx error
+      app_log_error("Radio RX Error occurred\nEvents: 0x%" PRIX64 "\n", radio_events);
+      state = S_IDLE;
+      break;
+    case S_TX_PACKET_ERROR:
+      // Handle Tx error
+      app_log_error("Radio TX Error occurred\nEvents: 0x%" PRIX64 "\n", radio_events);
+      state = S_IDLE;
+      break;
+    case S_IDLE:
+      if (tx_requested) {
+        prepare_packet(rail_handle, out_packet, sizeof(out_packet));
+        rail_status = sl_rail_start_tx(rail_handle, get_selected_channel(), SL_RAIL_TX_OPTIONS_DEFAULT, NULL);
+        if (rail_status != SL_RAIL_STATUS_NO_ERROR) {
+          app_log_warning("sl_rail_start_tx() result: 0x%08" PRIX32 "\n ", rail_status);
         }
-        printf("  + Current %s key length is %d-bit (%s).\n",
-               asymmetric_key_curve_string[asymmetric_key_curve_select],
-               secpr1_key_size[secpr1_key_size_select],
-               secpr1_key_size_string[secpr1_key_size_select]);
-      }
-      if (enter_press) {
-        enter_press = false;
-        selected_key_size = secpr1_key_size[secpr1_key_size_select];
-        selected_key_string = secpr1_key_size_string[secpr1_key_size_select];
-        app_state = CREATE_CLIENT_KEY;
+        tx_requested = false;
       }
       break;
-
-    case SELECT_MONTGOMERY_SIZE:
-      if (space_press) {
-        space_press = false;
-        montgomery_key_size_select++;
-        if (montgomery_key_size_select > MONTGOMERY_SIZE_MAX) {
-          montgomery_key_size_select = 0;
-        }
-        printf("  + Current %s key length is %d-bit (%s).\n",
-               asymmetric_key_curve_string[asymmetric_key_curve_select],
-               montgomery_key_size[montgomery_key_size_select],
-               montgomery_key_size_string[montgomery_key_size_select]);
-      }
-      if (enter_press) {
-        enter_press = false;
-        selected_key_size = montgomery_key_size[montgomery_key_size_select];
-        selected_key_string = montgomery_key_size_string[montgomery_key_size_select];
-        app_state = CREATE_CLIENT_KEY;
-      }
+    case S_CALIBRATION_ERROR:
+      #if defined(SL_CATALOG_APP_LOG_PRESENT)
+      calibration_status_buff = calibration_status;
+      app_log_error("Radio Calibration Error occurred\nEvents: 0x%" PRIX64 "\nRAIL_Calibrate() result: 0x%08" PRIX32 "\n",
+                    radio_events,
+                    calibration_status_buff);
+      #endif
+      state = S_IDLE;
       break;
-
-    case CREATE_CLIENT_KEY:
-      app_state = PSA_CRYPTO_EXIT;
-      printf("\n  . ECDH Client\n");
-      printf("  + Creating a %s (%d-bit) %s client key... ",
-             selected_key_string, selected_key_size,
-             asymmetric_key_storage_string[asymmetric_key_storage_select]);
-      if (create_import_key(CREATE_KEY_OFFSET + asymmetric_key_storage_select,
-                            PSA_KEY_TYPE_ECC_KEY_PAIR(asymmetric_key_curve[asymmetric_key_curve_select]),
-                            selected_key_size,
-                            CLIENT_KEY_ID,
-                            DEFAULT_KEY_USAGE,
-                            PSA_ALG_ECDH) == PSA_SUCCESS) {
-        // Free resources
-        reset_key_attr();
-        // Save client key identifier
-        client_key_id = get_key_id();
-        app_state = CREATE_SERVER_KEY;
-      }
-      break;
-
-    case CREATE_SERVER_KEY:
-      app_state = PSA_CRYPTO_EXIT;
-      printf("  + Creating a %s (%d-bit) %s server key... ",
-             selected_key_string,
-             selected_key_size,
-             asymmetric_key_storage_string[asymmetric_key_storage_select]);
-
-      if (create_import_key(CREATE_KEY_OFFSET + asymmetric_key_storage_select,
-                            PSA_KEY_TYPE_ECC_KEY_PAIR(asymmetric_key_curve[asymmetric_key_curve_select]),
-                            selected_key_size,
-                            SERVER_KEY_ID,
-                            DEFAULT_KEY_USAGE,
-                            PSA_ALG_ECDH) == PSA_SUCCESS) {
-        // Free resources
-        reset_key_attr();
-        // Save server key identifier
-        server_key_id = get_key_id();
-        app_state = EXPORT_SERVER_PUBLIC_KEY;
-      }
-      break;
-
-    case EXPORT_SERVER_PUBLIC_KEY:
-      app_state = PSA_CRYPTO_EXIT;
-      printf("  + Exporting a public key of a %s (%d-bit) %s server key... ",
-             selected_key_string,
-             selected_key_size,
-             asymmetric_key_storage_string[asymmetric_key_storage_select]);
-      // Export server public key
-      set_key_id(server_key_id);
-      if (export_public_key() == PSA_SUCCESS) {
-        app_state = COMPUTE_CLIENT_SHARED_SECRET;
-      }
-      break;
-
-    case COMPUTE_CLIENT_SHARED_SECRET:
-      app_state = PSA_CRYPTO_EXIT;
-      printf("  + Computing client shared secret with a %s (%d-bit) server "
-             "public key... ", selected_key_string, selected_key_size);
-      // Use server public key to compute shared secret
-      memset(get_shared_secret_buf_ptr(), 0, SHARED_SECRET_SIZE);
-      set_key_id(client_key_id);
-      set_peer_public_key_buf_ptr(get_key_buf_ptr());
-      set_peer_public_key_len(get_key_len());
-      if (compute_ecdh_shared_secret() == PSA_SUCCESS) {
-        // Save client shared secret
-        memcpy(shared_secret_copy, get_shared_secret_buf_ptr(),
-               get_shared_secret_length());
-        app_state = EXPORT_CLIENT_PUBLIC_KEY;
-      }
-      break;
-
-    case EXPORT_CLIENT_PUBLIC_KEY:
-      app_state = PSA_CRYPTO_EXIT;
-      printf("\n  . ECDH Server\n");
-      printf("  + Exporting a public key of a %s (%d-bit) %s client key... ",
-             selected_key_string, selected_key_size,
-             asymmetric_key_storage_string[asymmetric_key_storage_select]);
-      // Export client public key
-      set_key_id(client_key_id);
-      if (export_public_key() == PSA_SUCCESS) {
-        app_state = COMPUTE_SERVER_SHARED_SECRET;
-      }
-      break;
-
-    case COMPUTE_SERVER_SHARED_SECRET:
-      app_state = PSA_CRYPTO_EXIT;
-      printf("  + Computing server shared secret with a %s (%d-bit) client "
-             "public key... ", selected_key_string, selected_key_size);
-      // Use client public key to compute shared secret
-      memset(get_shared_secret_buf_ptr(), 0, SHARED_SECRET_SIZE);
-      set_key_id(server_key_id);
-      set_peer_public_key_buf_ptr(get_key_buf_ptr());
-      set_peer_public_key_len(get_key_len());
-      if (compute_ecdh_shared_secret() == PSA_SUCCESS) {
-        printf("  + Comparing shared secret from client and server... ");
-        if (memcmp(shared_secret_copy, get_shared_secret_buf_ptr(),
-                   get_shared_secret_length()) == 0) {
-          printf("OK\n");
-          app_state = DESTROY_CLIENT_KEY;
-        } else {
-          printf("Failed\n");
-        }
-      }
-      break;
-
-    case DESTROY_CLIENT_KEY:
-      app_state = PSA_CRYPTO_EXIT;
-      printf("  + Destroying a %s (%d-bit) %s client key... ",
-             selected_key_string, selected_key_size,
-             asymmetric_key_storage_string[asymmetric_key_storage_select]);
-      set_key_id(client_key_id);
-      if (destroy_key() == PSA_SUCCESS) {
-        client_key_id = 0;      // Reset client key identifier
-        app_state = DESTROY_SERVER_KEY;
-      }
-      break;
-
-    case DESTROY_SERVER_KEY:
-      app_state = PSA_CRYPTO_EXIT;
-      printf("  + Destroying a %s (%d-bit) %s server key... ",
-             selected_key_string, selected_key_size,
-             asymmetric_key_storage_string[asymmetric_key_storage_select]);
-      set_key_id(server_key_id);
-      if (destroy_key() == PSA_SUCCESS) {
-        server_key_id = 0;      // Reset server key identifier
-        print_key_storage();
-      }
-      break;
-
-    case PSA_CRYPTO_EXIT:
-      printf("\n  . PSA Crypto deinitialization\n");
-      // Destroy the keys regardless they are valid or not
-      set_key_id(client_key_id);
-      printf("  + Destroying a client key... ");
-      destroy_key();
-      set_key_id(server_key_id);
-      printf("  + Destroying a server key... ");
-      destroy_key();
-      mbedtls_psa_crypto_free();
-      app_state = PSA_CRYPTO_IDLE;
-      break;
-
-    case PSA_CRYPTO_IDLE:
     default:
+      // Unexpected state
+      app_log_error("Unexpected Simple TRX state occurred:%d\n", state);
       break;
   }
 }
 
-#if defined(MBEDTLS_ENTROPY_RAIL_PRESENT)
-/***************************************************************************//**
- * It cancels the MCU to go to sleep when RAIL entropy is used.
- ******************************************************************************/
-bool app_is_ok_to_sleep(void)
+/******************************************************************************
+ * RAIL callback, called if a RAIL event occurs.
+ *****************************************************************************/
+SL_CODE_RAM void sl_rail_util_on_event(sl_rail_handle_t rail_handle, sl_rail_events_t events)
 {
-  return false;
+  radio_events = events;
+  // Handle Rx events
+  if ( events & SL_RAIL_EVENTS_RX_COMPLETION ) {
+    if (events & SL_RAIL_EVENT_RX_PACKET_RECEIVED) {
+      // Keep the packet in the radio buffer, download it later at the state machine
+      sl_rail_hold_rx_packet(rail_handle);
+      packet_received = true;
+    } else {
+      // Handle Rx error
+      rx_error = true;
+    }
+  }
+  // Handle Tx events
+  if ( events & SL_RAIL_EVENTS_TX_COMPLETION) {
+    if (events & SL_RAIL_EVENT_TX_PACKET_SENT) {
+      packet_sent = true;
+    } else {
+      // Handle Tx error
+      tx_error = true;
+    }
+  }
+
+  // Perform all calibrations when needed
+  if ( events & SL_RAIL_EVENT_CAL_NEEDED ) {
+    calibration_status = sl_rail_calibrate(rail_handle, NULL, SL_RAIL_CAL_ALL_PENDING);
+    if (calibration_status != SL_RAIL_STATUS_NO_ERROR) {
+      cal_error = true;
+    }
+  }
+
+#if defined(SL_CATALOG_KERNEL_PRESENT)
+  app_task_notify();
+#endif
+}
+
+/******************************************************************************
+ * Button callback, called if any button is pressed or released.
+ *****************************************************************************/
+SL_CODE_RAM void sl_button_on_change(const sl_button_t *handle)
+{
+  if (sl_button_get_state(handle) == SL_SIMPLE_BUTTON_PRESSED) {
+    tx_requested = true;
+  }
+#if defined(SL_CATALOG_KERNEL_PRESENT)
+  app_task_notify();
+#endif
+}
+
+#if defined(SL_CATALOG_RAIL_SIMPLE_CPC_PRESENT)
+void sl_rail_sdk_simple_cpc_receive_cb(sl_status_t status, uint32_t len, uint8_t *data)
+{
+  //SL_STATUS_OK
+  if (status == SL_STATUS_OK) {
+    if (len == 1) {
+      if (data[0] == 0x01 || data[0] == '1') {
+        tx_requested = true;
+      }
+      if (data[0] == 0x00 || data[0] == '0') {
+        rx_requested = !rx_requested;
+      }
+    }
+  }
 }
 #endif
-
 // -----------------------------------------------------------------------------
 //                          Static Function Definitions
 // -----------------------------------------------------------------------------
-
-/***************************************************************************//**
- * Retrieve input character from VCOM port.
- ******************************************************************************/
-static void app_iostream_usart_process_action(void)
-{
-  int8_t c;
-
-  c = getchar();
-  if (c > 0) {
-    if (c == ' ') {
-      space_press = true;
-    }
-    if (c == '\r') {
-      enter_press = true;
-    }
-  }
-}
-
-/***************************************************************************//**
- * Print key storage.
- ******************************************************************************/
-static void print_key_storage(void)
-{
-  // Check if NVM3 can release any out-of-date objects to free up memory.
-  while (nvm3_repackNeeded(nvm3_defaultHandle)) {
-    printf("\n  . Repacking NVM... ");
-    if (nvm3_repack(nvm3_defaultHandle) == ECODE_NVM3_OK) {
-      printf("OK\n");
-    } else {
-      printf("Failed\n");
-    }
-  }
-
-  printf("\n  . Current asymmetric key is a %s key.\n",
-         asymmetric_key_storage_string[asymmetric_key_storage_select]);
-#if defined(SEMAILBOX_PRESENT) && (_SILICON_LABS_SECURITY_FEATURE == _SILICON_LABS_SECURITY_FEATURE_VAULT)
-  printf("  + Press SPACE to select a %s or %s or %s or %s key, press ENTER to "
-         "next option.\n",
-         asymmetric_key_storage_string[0],
-         asymmetric_key_storage_string[1],
-         asymmetric_key_storage_string[2],
-         asymmetric_key_storage_string[3]);
-#else
-  printf("  + Press SPACE to select a %s or %s key, press ENTER to next "
-         "option.\n", asymmetric_key_storage_string[0],
-         asymmetric_key_storage_string[1]);
-#endif
-  app_state = SELECT_KEY_STORAGE;
-}
-
-/***************************************************************************//**
- * Print asymmetric key size option.
- ******************************************************************************/
-static void print_key_size_option(void)
-{
-  if (asymmetric_key_curve_select == 0) {
-    printf("\n  . Current %s key length is %d-bit (%s).\n",
-           asymmetric_key_curve_string[asymmetric_key_curve_select],
-           secpr1_key_size[secpr1_key_size_select],
-           secpr1_key_size_string[secpr1_key_size_select]);
-    printf("  + Press SPACE to select %s key length (%d or %d or %d or %d), "
-           "press ENTER to run.\n",
-           asymmetric_key_curve_string[asymmetric_key_curve_select],
-           secpr1_key_size[0], secpr1_key_size[1], secpr1_key_size[2],
-           secpr1_key_size[3]);
-    app_state = SELECT_SECPR1_SIZE;
-  } else {
-#if defined(SEMAILBOX_PRESENT) && (_SILICON_LABS_SECURITY_FEATURE == _SILICON_LABS_SECURITY_FEATURE_VAULT)
-    printf("\n  . Current %s key length is %d-bit (%s).\n",
-           asymmetric_key_curve_string[asymmetric_key_curve_select],
-           montgomery_key_size[montgomery_key_size_select],
-           montgomery_key_size_string[montgomery_key_size_select]);
-    printf("  + Press SPACE to select %s key length (%d or %d), press ENTER to "
-           "run.\n", asymmetric_key_curve_string[asymmetric_key_curve_select],
-           montgomery_key_size[0], montgomery_key_size[1]);
-    app_state = SELECT_MONTGOMERY_SIZE;
-#else
-    // No software fallback on X448, only X25519 is available
-    selected_key_size = 255;
-    selected_key_string = asymmetric_key_curve_string[asymmetric_key_curve_select];
-    app_state = CREATE_CLIENT_KEY;
-#endif
-  }
-}
