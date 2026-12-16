@@ -1,9 +1,9 @@
 /***************************************************************************//**
  * @file
- * @brief DMA Manager Instances API.
+ * @brief
  *******************************************************************************
  * # License
- * <b>Copyright 2025 Silicon Laboratories Inc. www.silabs.com</b>
+ * <b>Copyright 2023 Silicon Laboratories Inc. www.silabs.com</b>
  *******************************************************************************
  *
  * SPDX-License-Identifier: Zlib
@@ -28,44 +28,26 @@
  *
  ******************************************************************************/
 
-#ifndef SL_DMA_MANAGER_INSTANCES_H
-#define SL_DMA_MANAGER_INSTANCES_H
+#ifndef SL_RAIL_SDK_CHANNEL_SELECTOR_CONFIG_H
+#define SL_RAIL_SDK_CHANNEL_SELECTOR_CONFIG_H
 
-#include "sl_dma_manager.h"
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-/***************************************************************************//**
- * @addtogroup dma_manager DMA Manager
+/**************************************************************************//**
+ * @defgroup rail_sdk_channel_selector_defines Configurations
+ * @ingroup rail_sdk_channel_selector
  * @{
- ******************************************************************************/
+ *****************************************************************************/
 
+// <<< Use Configuration Wizard in Context Menu >>>
 
+// <h> Starting default channel
+// <o DEFAULT_CHANNEL> Default channel number
+// <i> Default: 0
+#define DEFAULT_CHANNEL      0 ///< Default channel number to start the app
 
-extern sl_dma_handle_t sl_dma_handle_ldma0;
+// </h> Starting default channel
 
+// <<< end of configuration section >>>
 
+/** @}*/
 
-/***************************************************************************//**
- * Initialize all configured DMA Manager instances.
- *
- * @details This function initializes all DMA Manager instances that have been
- *          configured through the component system. Each instance corresponds
- *          to a DMA peripheral (e.g., LDMA0, LDMA1).
- *
- * @note This function is typically called automatically during system
- *       initialization when the dma_manager_init component is included
- *       in the project.
- ******************************************************************************/
-void sl_dma_manager_instances_init(void);
-
-/** @} (end addtogroup dma_manager) */
-
-#ifdef __cplusplus
-}
-#endif
-
-#endif // SL_DMA_MANAGER_INSTANCES_H
-
+#endif // SL_RAIL_SDK_CHANNEL_SELECTOR_CONFIG_H

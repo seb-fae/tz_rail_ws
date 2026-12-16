@@ -19,8 +19,9 @@ set_source_files_properties(
 # which contains the content of the SLC project
 include(tz_rail_ns.cmake)
 
-target_sources(slc PRIVATE
-    "../app_cli.c"
+# Disable floating-point format support in the SDK printf implementation.
+target_compile_definitions(slc PUBLIC
+    PRINTF_DISABLE_SUPPORT_FLOAT
 )
 
 add_executable(tz_rail_ns

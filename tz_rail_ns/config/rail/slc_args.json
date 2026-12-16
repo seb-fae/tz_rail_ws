@@ -2,5 +2,5 @@
   "sdkRoot" : "/Users/secerdan/.silabs/slt/installs/conan/p/simplf21f16a407b39/p/",
   "apackRoot" : "/Users/secerdan/.silabs/slt/installs/conan/p/simplf21f16a407b39/p/radio_config_generator",
   "partOpn" : "efr32zg23b010f512im48",
-  "boards" : "brd4204drevA01,brd4002brevA01"
+  "boards" : "none"
 }

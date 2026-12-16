@@ -51,4 +51,6 @@
  ******************************************************************************/
 void app_process_action(void);
 
+
+#define CHANNEL 0
 #endif  // APP_PROCESS_H

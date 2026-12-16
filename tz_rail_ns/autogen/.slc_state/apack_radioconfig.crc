@@ -50,7 +50,7 @@
     },
     "generateArgs" : {
       "partOpn" : "efr32zg23b010f512im48",
-      "boards" : "brd4204drevA01,brd4002brevA01"
+      "boards" : "none"
     }
   }
 }

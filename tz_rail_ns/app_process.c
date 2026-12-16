@@ -39,9 +39,7 @@
 #include "app_process.h"
 #include "sl_rail_util_init.h"
 #include "sl_simple_button_instances.h"
-#include "sl_rail_sdk_packet_assistant.h"
 #include "sl_rail_sdk_fifo_size_config.h"
-#include "sl_rail_sdk_channel_selector.h"
 #include "sl_code_classification.h"
 
 #if defined(SL_CATALOG_KERNEL_PRESENT)
@@ -61,7 +59,7 @@
 #define TX_PAYLOAD_LENGTH (16U)
 
 /// RX buffer length
-#define RX_BUFFER_LENGTH (16U)
+#define RX_BUFFER_LENGTH (SL_RAIL_SDK_RX_FIFO_SIZE)
 
 /// State machine of simple_trx
 typedef enum {
@@ -79,6 +77,8 @@ typedef enum {
 // -----------------------------------------------------------------------------
 //                          Static Function Declarations
 // -----------------------------------------------------------------------------
+static void printf_rx_packet(const uint8_t *rx_buffer, uint16_t length);
+static void prepare_packet(sl_rail_handle_t rail_handle, uint8_t *out_data, uint16_t length);
 
 // -----------------------------------------------------------------------------
 //                                Global Variables
@@ -115,6 +115,42 @@ static volatile bool packet_sent = false;
 static volatile bool rx_error = false;
 static volatile bool tx_error = false;
 static volatile bool cal_error = false;
+
+/** Load a raw packet into the RAIL transmit FIFO. */
+static void prepare_packet(sl_rail_handle_t rail_handle, uint8_t *out_data, uint16_t length)
+{
+  uint16_t bytes_written = sl_rail_write_tx_fifo(rail_handle, out_data, length, true);
+  if (bytes_written != length) {
+    app_log_warning("sl_rail_write_tx_fifo() wrote %" PRIu16 " of %" PRIu16 " bytes\n",
+                    bytes_written,
+                    length);
+  }
+}
+
+/** Print the received packet bytes to the application log. */
+static void printf_rx_packet(const uint8_t *rx_buffer, uint16_t length)
+{
+#if defined(SL_CATALOG_APP_LOG_PRESENT)
+  if (rx_buffer == NULL) {
+    app_log_error("rx_buffer pointer is NULL!\n");
+    return;
+  }
+  if (length == 0U) {
+    app_log_error("packet length is zero!\n");
+    return;
+  }
+
+  app_log_info("Packet has been received: ");
+  for (uint16_t i = 0U; i < length; i++) {
+    app_log_info((i == (length - 1U)) ? "0x%02" PRIX8 : "0x%02" PRIX8 ", ",
+                 rx_buffer[i]);
+  }
+  app_log_info("\n");
+#else
+  (void)rx_buffer;
+  (void)length;
+#endif
+}
 
 // -----------------------------------------------------------------------------
 //                          Public Function Definitions
@@ -164,16 +200,20 @@ void app_process_action(void)
       //  - Return to app IDLE state (RAIL will automatically switch back to Rx radio state)
       rx_packet_handle = sl_rail_get_rx_packet_info(rail_handle, SL_RAIL_RX_PACKET_HANDLE_OLDEST_COMPLETE, &packet_info);
       while (rx_packet_handle != SL_RAIL_RX_PACKET_HANDLE_INVALID) {
-        uint8_t *start_of_packet = 0;
-        uint16_t packet_size = unpack_packet(rail_handle, rx_buffer, &packet_info, &start_of_packet);
+        uint16_t packet_size = packet_info.packet_bytes;
+        rail_status = sl_rail_copy_rx_packet(rail_handle, rx_buffer, &packet_info);
+        bool packet_copied = (rail_status == SL_RAIL_STATUS_NO_ERROR);
+        if (rail_status != SL_RAIL_STATUS_NO_ERROR) {
+          app_log_warning("sl_rail_copy_rx_packet() result: 0x%08" PRIX32 "\n", rail_status);
+        }
         rail_status = sl_rail_release_rx_packet(rail_handle, rx_packet_handle);
         if (rail_status != SL_RAIL_STATUS_NO_ERROR) {
           app_log_warning("sl_rail_release_rx_packet() result: 0x%08" PRIX32 "\n", rail_status);
         }
-        if (rx_requested) {
-          printf_rx_packet(start_of_packet, packet_size);
+        if (rx_requested && packet_copied) {
+          printf_rx_packet(rx_buffer, packet_size);
 #if defined(SL_CATALOG_RAIL_SIMPLE_CPC_PRESENT)
-          sl_rail_sdk_simple_cpc_transmit(packet_size, start_of_packet);
+          sl_rail_sdk_simple_cpc_transmit(packet_size, rx_buffer);
 #endif
         }
         toggle_receive_led();
@@ -203,7 +243,7 @@ void app_process_action(void)
     case S_IDLE:
       if (tx_requested) {
         prepare_packet(rail_handle, out_packet, sizeof(out_packet));
-        rail_status = sl_rail_start_tx(rail_handle, get_selected_channel(), SL_RAIL_TX_OPTIONS_DEFAULT, NULL);
+        rail_status = sl_rail_start_tx(rail_handle, CHANNEL, SL_RAIL_TX_OPTIONS_DEFAULT, NULL);
         if (rail_status != SL_RAIL_STATUS_NO_ERROR) {
           app_log_warning("sl_rail_start_tx() result: 0x%08" PRIX32 "\n ", rail_status);
         }

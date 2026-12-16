@@ -49,17 +49,6 @@ component:
   id: app_log
 - package: simplicity_sdk
   vendor: silabs
-  id: brd4002b
-- package: simplicity_sdk
-  vendor: silabs
-  id: brd4204d
-- package: simplicity_sdk
-  instance:
-  - example
-  vendor: silabs
-  id: cli
-- package: simplicity_sdk
-  vendor: silabs
   id: clock_manager
 - package: simplicity_sdk
   vendor: silabs
@@ -76,24 +65,6 @@ component:
 - package: simplicity_sdk
   vendor: silabs
   id: printf
-- package: simplicity_sdk
-  vendor: silabs
-  id: psa_crypto_ecc_curve25519
-- package: simplicity_sdk
-  vendor: silabs
-  id: psa_crypto_ecc_secp192r1
-- package: simplicity_sdk
-  vendor: silabs
-  id: psa_crypto_ecc_secp256r1
-- package: simplicity_sdk
-  vendor: silabs
-  id: psa_crypto_ecc_secp384r1
-- package: simplicity_sdk
-  vendor: silabs
-  id: psa_crypto_ecc_secp521r1
-- package: simplicity_sdk
-  vendor: silabs
-  id: psa_crypto_ecdh
 - package: simplicity_sdk
   vendor: silabs
   id: psa_its
@@ -116,12 +87,6 @@ component:
   id: sl_main
 - package: simplicity_sdk
   vendor: silabs
-  id: sl_rail_sdk_channel_selector
-- package: simplicity_sdk
-  vendor: silabs
-  id: sl_rail_sdk_packet_assistant
-- package: simplicity_sdk
-  vendor: silabs
   id: sl_rail_sdk_simple_assistance
 - package: simplicity_sdk
   vendor: silabs
@@ -136,9 +101,6 @@ component:
   id: sl_rail_util_pa
 - package: simplicity_sdk
   vendor: silabs
-  id: sl_rail_util_pti
-- package: simplicity_sdk
-  vendor: silabs
   id: trustzone_nonsecure
 - package: simplicity_sdk
   vendor: silabs
@@ -149,22 +111,10 @@ autoselected_components:
   id: agents_md
 - package: simplicity_sdk
   vendor: silabs
-  id: atomic
-- package: simplicity_sdk
-  vendor: silabs
   id: bit
 - package: simplicity_sdk
   vendor: silabs
-  id: board_control
-- package: simplicity_sdk
-  vendor: silabs
-  id: brd4204d_config
-- package: simplicity_sdk
-  vendor: silabs
   id: button
-- package: simplicity_sdk
-  vendor: silabs
-  id: cli_core
 - package: simplicity_sdk
   vendor: silabs
   id: clock_manager_init_hal_s2
@@ -185,28 +135,13 @@ autoselected_components:
   id: component_catalog
 - package: simplicity_sdk
   vendor: silabs
-  id: configuration_over_swo
-- package: simplicity_sdk
-  vendor: silabs
-  id: debug_swo
-- package: simplicity_sdk
-  vendor: silabs
   id: device_clock
 - package: simplicity_sdk
   vendor: silabs
   id: device_clock_hal
 - package: simplicity_sdk
   vendor: silabs
-  id: device_dma
-- package: simplicity_sdk
-  vendor: silabs
-  id: device_dma_hal
-- package: simplicity_sdk
-  vendor: silabs
   id: device_gpio
-- package: simplicity_sdk
-  vendor: silabs
-  id: device_i2c
 - package: simplicity_sdk
   vendor: silabs
   id: device_init_dcdc
@@ -216,30 +151,6 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: device_init_emu
-- package: simplicity_sdk
-  vendor: silabs
-  id: device_manager
-- package: simplicity_sdk
-  vendor: silabs
-  id: device_peripheral
-- package: simplicity_sdk
-  vendor: silabs
-  id: device_peripheral_hal
-- package: simplicity_sdk
-  vendor: silabs
-  id: dma_channel
-- package: simplicity_sdk
-  vendor: silabs
-  id: dma_descriptor_allocator
-- package: simplicity_sdk
-  vendor: silabs
-  id: dma_manager
-- package: simplicity_sdk
-  vendor: silabs
-  id: dma_manager_hal_ldma
-- package: simplicity_sdk
-  vendor: silabs
-  id: dma_manager_init
 - package: simplicity_sdk
   vendor: silabs
   id: ecode
@@ -258,9 +169,6 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: emlib_emu
-- package: simplicity_sdk
-  vendor: silabs
-  id: emlib_eusart
 - package: simplicity_sdk
   vendor: silabs
   id: emlib_gpio
@@ -293,19 +201,10 @@ autoselected_components:
   id: hal_common
 - package: simplicity_sdk
   vendor: silabs
-  id: hal_eusart
-- package: simplicity_sdk
-  vendor: silabs
   id: hal_gpio
 - package: simplicity_sdk
   vendor: silabs
   id: hal_ldma
-- package: simplicity_sdk
-  vendor: silabs
-  id: hal_prs
-- package: simplicity_sdk
-  vendor: silabs
-  id: hal_prs_impl
 - package: simplicity_sdk
   vendor: silabs
   id: hal_syscfg
@@ -328,19 +227,8 @@ autoselected_components:
   vendor: silabs
   id: iostream
 - package: simplicity_sdk
-  instance:
-  - vcom
-  vendor: silabs
-  id: iostream_eusart
-- package: simplicity_sdk
-  vendor: silabs
-  id: iostream_eusart_core
-- package: simplicity_sdk
   vendor: silabs
   id: iostream_stdlib_config
-- package: simplicity_sdk
-  vendor: silabs
-  id: iostream_uart_common
 - package: simplicity_sdk
   vendor: silabs
   id: led
@@ -388,9 +276,6 @@ autoselected_components:
   id: mpu
 - package: simplicity_sdk
   vendor: silabs
-  id: mx25_flash_shutdown_eusart
-- package: simplicity_sdk
-  vendor: silabs
   id: nvm3_default_config
 - package: simplicity_sdk
   vendor: silabs
@@ -430,9 +315,6 @@ autoselected_components:
   id: psa_crypto_config
 - package: simplicity_sdk
   vendor: silabs
-  id: psa_crypto_ecc
-- package: simplicity_sdk
-  vendor: silabs
   id: psa_crypto_gcm
 - package: simplicity_sdk
   vendor: silabs
@@ -460,24 +342,6 @@ autoselected_components:
   id: rail_util_features
 - package: simplicity_sdk
   vendor: silabs
-  id: restrictions_profile_ieee802154_bpsk
-- package: simplicity_sdk
-  vendor: silabs
-  id: restrictions_profile_sun
-- package: simplicity_sdk
-  vendor: silabs
-  id: restrictions_profile_wisun_fan_1_0
-- package: simplicity_sdk
-  vendor: silabs
-  id: restrictions_profile_wisun_fan_1_1
-- package: simplicity_sdk
-  vendor: silabs
-  id: restrictions_profile_wisun_han
-- package: simplicity_sdk
-  vendor: silabs
-  id: restrictions_profile_wisun_ofdm
-- package: simplicity_sdk
-  vendor: silabs
   id: simple_button_core
 - package: simplicity_sdk
   vendor: silabs
@@ -502,9 +366,6 @@ autoselected_components:
   id: sl_main_process_action
 - package: simplicity_sdk
   vendor: silabs
-  id: sl_rail_sdk_packet_asm
-- package: simplicity_sdk
-  vendor: silabs
   id: sl_rail_util_built_in_phys
 - package: simplicity_sdk
   vendor: silabs
@@ -518,9 +379,6 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: sl_rail_util_protocol
-- package: simplicity_sdk
-  vendor: silabs
-  id: sl_string
 - package: simplicity_sdk
   vendor: silabs
   id: sli_psec_common
@@ -592,9 +450,6 @@ autoselected_components:
   id: tz_sl_interface_crypto_cipher_funcs
 - package: simplicity_sdk
   vendor: silabs
-  id: tz_sl_interface_crypto_key_derivation_funcs
-- package: simplicity_sdk
-  vendor: silabs
   id: tz_sl_interface_crypto_key_funcs
 - package: simplicity_sdk
   vendor: silabs
@@ -605,12 +460,6 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: tz_util
-- package: simplicity_sdk
-  vendor: silabs
-  id: udelay
-- package: simplicity_sdk
-  vendor: silabs
-  id: udelay_cortexm
 define:
 - name: DEBUG_EFM
 - name: PSA_CRYPTO_PRINT

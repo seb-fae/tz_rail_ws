@@ -39,7 +39,8 @@
 #include "sl_rail.h"
 #include "sl_rail_util_init.h"
 #include "app_process.h"
-#include "sl_rail_sdk_channel_selector.h"
+
+
 
 #if defined(SL_CATALOG_KERNEL_PRESENT)
 #include "app_task_init.h"
@@ -93,7 +94,7 @@ void rail_app_init(void)
   clear_send_led();
   
   // Start reception
-  sl_rail_status_t status = sl_rail_start_rx(rail_handle, get_selected_channel(), NULL);
+  sl_rail_status_t status = sl_rail_start_rx(rail_handle, 0, NULL);
   if (status != SL_RAIL_STATUS_NO_ERROR) {
     app_log_warning("After initialization sl_rail_start_rx() result: 0x%08" PRIX32 "\n ", status);
   }

@@ -36,7 +36,6 @@
 #include "sl_component_catalog.h"
 #include "sl_rail.h"
 #include "sl_rail_util_init.h"
-#include "sl_rail_sdk_channel_selector.h"
 #include "sl_rail_sdk_simple_assistance.h"
 #include "em_device.h"
 #if defined _SILICON_LABS_32B_SERIES_2
@@ -44,12 +43,13 @@
 #else
 #include "sl_hal_system.h"
 #endif
-#include "sl_cli.h"
+
 
 #if defined(SL_CATALOG_KERNEL_PRESENT)
 #include "app_task_init.h"
 #endif
 
+#include "app_process.h"
 // -----------------------------------------------------------------------------
 //                              Macros and Typedefs
 // -----------------------------------------------------------------------------
@@ -123,7 +123,7 @@ void cli_receive_packet(sl_cli_command_arg_t *arguments)
   } else {
     rx_requested = true;
     str_rx_fw = ON;
-    rail_status = sl_rail_start_rx(rail_handle, get_selected_channel(), NULL);
+    rail_status = sl_rail_start_rx(rail_handle, CHANNEL, NULL);
   }
   if (rail_status != SL_RAIL_STATUS_NO_ERROR) {
     app_log_warning("sl_rail_start_rx() or sl_rail_idle() result: 0x%08" PRIX32 "\n",
