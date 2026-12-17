@@ -32,9 +32,6 @@ component:
   id: EFR32ZG23B010F512IM48
 - package: simplicity_sdk
   vendor: silabs
-  id: brd4204d
-- package: simplicity_sdk
-  vendor: silabs
   id: trustzone_secure
 - package: simplicity_sdk
   vendor: silabs
@@ -70,12 +67,6 @@ autoselected_components:
 - package: simplicity_sdk
   vendor: silabs
   id: bootloader_s2_smp_record_header
-- package: simplicity_sdk
-  vendor: silabs
-  id: brd4002b
-- package: simplicity_sdk
-  vendor: silabs
-  id: brd4204d_config
 - package: simplicity_sdk
   vendor: silabs
   id: btl_util_header
@@ -511,10 +502,10 @@ template_contribution:
   value: 12288
 - name: memory_flash_start
   priority: 0
-  value: 134242304
+  value: 134217728
 - name: memory_flash_size
   priority: 0
-  value: 155648
+  value: 180224
 import:
 - id: trustzone_nonsecure_application
 export:
